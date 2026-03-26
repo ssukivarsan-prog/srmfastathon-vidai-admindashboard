@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidai - Coordinator Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+    <!-- Authentication View -->
+    <div id="auth-view" class="auth-container active">
+
+        <!-- Roaming background logos -->
+        <div class="bg-logo bg-logo-1">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="rgba(79,70,229,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="rgba(79,70,229,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="rgba(79,70,229,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Vidai</span>
+        </div>
+        <div class="bg-logo bg-logo-2">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="rgba(14,165,233,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="rgba(14,165,233,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="rgba(14,165,233,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Vidai</span>
+        </div>
+        <div class="bg-logo bg-logo-3">
+            <svg width="110" height="110" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="rgba(79,70,229,0.15)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="rgba(79,70,229,0.15)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="rgba(79,70,229,0.15)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Vidai</span>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>Vidai</h1>
+                </div>
+                <p class="tagline" data-i18n="tagline">விடை தருவோம். வழி காட்டுவோம்</p>
+                <div style="margin-top:0.75rem;">
+                    <span style="display:inline-block; background:rgba(79,70,229,0.08); color:#4f46e5; font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.75rem; border-radius:99px; border:1px solid rgba(79,70,229,0.2);">Admin Dashboard</span>
+                </div>
+                <p style="margin-top:0.6rem; font-size:0.78rem; color:#9ca3af; font-weight:400;">Coordinator portal — sign in to continue</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-mobile">Mobile Number</label>
+                    <input type="tel" id="login-mobile" required placeholder="Enter your 10-digit mobile number" style="width:100%;">
+                </div>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="Enter your email address" style="width:100%;">
+                </div>
+                <div class="form-group">
+                    <label for="login-password" data-i18n="password_label">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password" style="width:100%;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;" data-i18n="login_btn">Login to Dashboard</button>
+            </form>
+
+            <div class="auth-footer" style="margin-top:1.5rem; text-align:center;">
+                <button class="btn btn-ghost toggle-lang" style="font-size:0.8rem;"><i class="ph ph-translate"></i> <span class="lang-text">தமிழ்</span></button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Main Dashboard View -->
+    <div id="app-view" class="app-container hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">Vidai</span>
+                </div>
+                <button id="sidebar-toggle" class="btn-icon"><i class="ph ph-list"></i></button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <!-- Nav items generated dynamically by app.js -->
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Profile">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role" data-i18n="role_super_admin">Super Admin</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-icon text-danger" title="Logout"><i class="ph ph-sign-out"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Navigation -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 id="page-title" data-i18n="nav_dashboard">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <button class="btn btn-ghost toggle-theme" title="Toggle Dark/Light Mode">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <button class="btn btn-ghost toggle-lang">
+                        <i class="ph ph-translate"></i> <span class="lang-text">தமிழ்</span>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="btn btn-icon" id="notif-btn">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="notification-header">
+                                <span>Notifications</span>
+                                <span class="badge" style="position: static;">3 New</span>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item unread notif-critical">
+                                    <div class="notification-item-icon"><i class="ph ph-warning"></i></div>
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">Dropout Alert</div>
+                                        <div class="notification-item-desc">5 students in XYZ School marked as high risk.</div>
+                                        <div class="notification-item-time">10 mins ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item unread notif-warning">
+                                    <div class="notification-item-icon"><i class="ph ph-calendar-x"></i></div>
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">Low Attendance</div>
+                                        <div class="notification-item-desc">Overall attendance dropped below 85% today.</div>
+                                        <div class="notification-item-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item unread">
+                                    <div class="notification-item-icon"><i class="ph ph-file-text"></i></div>
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">New Report Available</div>
+                                        <div class="notification-item-desc">Monthly skill assessment report generated.</div>
+                                        <div class="notification-item-time">5 hours ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-footer">View All Notifications</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div id="view-container" class="view-container">
+                <!-- Content injected here by routing logic -->
+            </div>
+            
+        </main>
+
+        <!-- Global AI Assistant Button -->
+        <button id="ai-fab" class="btn btn-primary ai-fab" title="Ask Vidai AI" style="position: fixed; bottom: 2rem; right: 2rem; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(184,80,66,0.4); z-index: 1000; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <i class="ph ph-sparkle" style="font-size: 1.8rem;"></i>
+        </button>
+
+        <!-- AI Assistant Chat Modal -->
+        <div id="ai-chat-modal" class="ai-chat-modal hidden" style="position: fixed; bottom: 6rem; right: 2rem; width: 350px; max-height: 500px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-xl); z-index: 1000; display: flex; flex-direction: column; overflow: hidden; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: none;">
+            <div class="ai-chat-header" style="background: linear-gradient(135deg, var(--primary-color), #d96a5b); color: white; padding: 1rem; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="ph ph-sparkle" style="font-size: 1.2rem;"></i>
+                    <h3 style="margin: 0; font-size: 1rem; font-weight: 600;">Vidai AI Assistant</h3>
+                </div>
+                <button id="close-ai-chat" class="btn-icon" style="color: white;"><i class="ph ph-x"></i></button>
+            </div>
+            <div id="ai-chat-messages" style="flex: 1; padding: 1rem; overflow-y: auto; background: var(--bg-main); display: flex; flex-direction: column; gap: 0.75rem; min-height: 250px;">
+                <div class="ai-message" style="background: var(--bg-surface); padding: 0.75rem; border-radius: 0.5rem 0.5rem 0.5rem 0; border: 1px solid var(--border-color); font-size: 0.875rem; align-self: flex-start; max-width: 85%;">
+                    Hello! I'm your Vidai AI Assistant. How can I help you analyze the school data today?
+                </div>
+            </div>
+            <div class="ai-chat-input" style="padding: 1rem; background: var(--bg-surface); border-top: 1px solid var(--border-color); display: flex; gap: 0.5rem;">
+                <input type="text" id="ai-chat-input-field" placeholder="Ask a question..." style="flex: 1; border: 1px solid var(--border-color); border-radius: 99px; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <button id="ai-chat-send" class="btn btn-primary" style="border-radius: 50%; width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;"><i class="ph ph-paper-plane-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/ai_service.js"></script>
+    
+    <!-- Components -->
+    <script src="assets/js/components/dashboard.js"></script>
+    <script src="assets/js/components/fellows.js"></script>
+    <script src="assets/js/components/schools.js"></script>
+    <script src="assets/js/components/students.js"></script>
+    <script src="assets/js/components/attendance.js"></script>
+    <script src="assets/js/components/skills.js"></script>
+    <script src="assets/js/components/dropout.js"></script>
+    <script src="assets/js/components/future_path.js"></script>
+    <script src="assets/js/components/teacher_brief.js"></script>
+    <script src="assets/js/components/donor_report.js"></script>
+    <script src="assets/js/components/analytics.js"></script>
+    <script src="assets/js/components/settings.js"></script>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
