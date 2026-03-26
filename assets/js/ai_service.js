@@ -10,11 +10,11 @@
 window.AIService = {
     // ⚠️ REPLACE THIS WITH YOUR GEMINI API KEY WHEN READY
     // For free API keys, visit: https://aistudio.google.com/app/apikey
-    API_KEY: 'AIzaSyAAif_hg2kg9-Df1ixMtxus6VxZKY37ZnM',
-    
+    API_KEY: 'AIzaSyBqspsa35-xIPDmTnkr4s61e0ZBfYVybh0',
+
     // Model identifier (e.g., gemini-2.5-flash)
     MODEL: 'gemini-2.5-flash',
-    
+
     API_URL: 'https://generativelanguage.googleapis.com/v1beta/models/',
 
     /**
@@ -55,7 +55,7 @@ window.AIService = {
             }
 
             const data = await response.json();
-            
+
             // Extract text from the Gemini response structure
             if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
                 return data.candidates[0].content.parts[0].text;
